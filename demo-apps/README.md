@@ -4,13 +4,13 @@ Ready-to-try demo builds of apps that work with Mini Apps Launcher. Each package
 
 | App | Download | Size | Notes |
 | --- | --- | --- | --- |
-| TOTP Manager | [`totp-manager/TOTP-Manager-demo.zip`](totp-manager/TOTP-Manager-demo.zip) | 9.8 MB | Offline TOTP authenticator; starts with an empty account list |
+| TOTP Manager | [`totp-manager/TOTP-Manager-demo.zip`](totp-manager/TOTP-Manager-demo.zip) | 10.3 MB | TOTP authenticator with manual URL sync; starts with an empty account list |
 
 Each zip has a matching `.sha256` file next to it for verifying the download.
 
 ## TOTP Manager demo
 
-A portable Windows authenticator for any number of TOTP accounts. It makes no network calls and needs no Python installed.
+A portable Windows authenticator for any number of TOTP accounts. It stays offline unless you use the manual **Sync** button, and needs no Python installed.
 
 ### Try it
 
@@ -18,7 +18,8 @@ A portable Windows authenticator for any number of TOTP accounts. It makes no ne
 2. Extract it to a writable folder such as `%USERPROFILE%\Tools\TOTP-Manager`.
    The zip contains `TOTP.exe` and `README.txt` at its root.
 3. Run `TOTP.exe`. The account list starts empty because no accounts are bundled.
-4. Optional — add it to Mini Apps Launcher's `apps.json`:
+4. To pull account changes from a cloud feed, click **Sync**, paste the HTTPS JSON URL (for example one ending in `&format=json`), review the New / Update / Local only / Unchanged preview, and click **Apply changes**. Nothing is fetched until you click, and the previous `accounts.json` is backed up as `accounts.json.pre-sync.bak`. The URL may contain a private token; it is kept in memory for the current session only and is never written to disk.
+5. Optional — add it to Mini Apps Launcher's `apps.json`:
 
 ```json
 {
@@ -50,7 +51,7 @@ The hashes should match.
 
 - `accounts.json` — TOTP Manager creates this next to `TOTP.exe` the first time you save an account. It stores secret keys in **plain text**.
 - `totp.ini` — legacy import file that can also contain secrets.
-- Any user settings, logs, backups, tests, or source files.
+- Any sync URL/token, user settings, logs, backups, tests, or source files.
 
 The demo starts with an empty account list. If you add real accounts, treat the folder as sensitive: back it up, do not share it, and never commit `accounts.json` to this repository (it is ignored by `.gitignore`).
 
